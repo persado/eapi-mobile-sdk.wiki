@@ -31,7 +31,7 @@ Add the dependency to your dependencies
 
 ```kotlin
     dependencies {
-        implementation("com.persado.enterprise.apiclient:mobilesdk-android:0.1")
+        implementation("com.persado.enterprise.apiclient:mobilesdk-android:${latest_version}")
     }
 ```
 
