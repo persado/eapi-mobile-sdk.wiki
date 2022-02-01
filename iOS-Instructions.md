@@ -75,9 +75,9 @@ This is a simple example that just gets the text content served from PersadoAPI 
 During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get campaign_identifier. 
 
 ```objective-c
-    val campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap?.keys
+    let campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap.keys
 ```
-From set campaignIdentifiers (this value could be null) you can select an identifier and find the touchpoints available for this.
+From Dictionary.Keys campaignIdentifiers (this value could be nil) you can select an identifier and find the touchpoints available for this.
 
 ```objective-c
    let touchpoints = PSDContent().getCampaignContent(campaignId:"campaign_identifier")?.touchpoints
