@@ -54,43 +54,45 @@ Synchronous might delay initialization of the app. It waits until the content is
 Asynchronous happens in the background without delaying other processing. You can access the content as long as it is ready. 
 
 ```kotlin
-//synchronized
    /* Optional values in PSDClient builder are:
      1. env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
+     synchronous
     */
     PSDClient.Builder("app-id").build().initialize()
-//asynchronous
+    //asynchronous
     PSDClient.Builder("app-id").build().initialize{/* callback method here*/ }
 ```
-
+### How to use
 #### Serving
 This is a simple example that just gets the text content served from PersadoAPI regardless and sets it as a value to a text view. In different content types the usage of the returned content might differ.
-During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get external_id and touchpoint_name required in the example to get specific content. 
+During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get campaign_identifier. 
 
 ```kotlin
-       val prefs: SharedPreferences =
-                application.getSharedPreferences("persado", Context.MODE_PRIVATE)
-            =  prefs.getString("persadoResponse","")
+    val campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap?.keys
 ```
+From set campaignIdentifiers (this value could be null) you can select an identifier and find the touchpoints available for this.
 
+```kotlin
+   val touchpoints = PSDContent().getCampaignContent("campaign_identifier")?.touchpoints
+``` 
+
+Set content to text view example:
 
 ```kotlin
    fun setPersadoContent(){
        setContentView(R.layout.activity_main)
        val tv: TextView = findViewById(R.id.text_view)
-       Platform().platform
-
-       val rest: VariantResponse? = PSDContent().getCampaignContent("324567_qLzxxR0mI0")
        val tp: TouchpointVariantResponse? =
-           PSDContent().getTouchpointContent("external_id", "banner")
+           PSDContent().getTouchpointContent("campaign_identifier", "touchpoint_name")
        if (tp != null) {
            tv.text = tp.content
        }
    }
-//synchronized call the method after initialize method 
+
+//synchronous call the method after initialize method 
     PSDClient.Builder("your app-id").build().initialize()
     setPersadoContent()
 
@@ -99,15 +101,20 @@ During initialization all campaigns that are bundled to the given app-id are sto
 
 ```
 #### Tracking
+
 ```kotlin
+   /* Optional value in PSDTrack :
+      * env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
+        sets the PersadoAPI environment
+     Parameters
+     trackAction: enum TrackAction CLICK, CONVERT, VIEW)
+     campaign_identifier: String 
+    */
    fun trackPersado(){
       PSDTrack()
-        .track(TrackAction.CLICK,"external_id")
-      //with env
-      PSDTrack().env(Environment.LOCAL)
-        .track(TrackAction.VIEW,"external_id")
+        .track(TrackAction.CLICK,"campaign_identifier")
    }
-//synchronized call the method after initialize method 
+//synchronous call the method after initialize method 
     PSDClient.Builder("your app-id").build().initialize()
     trackPersado()
 
