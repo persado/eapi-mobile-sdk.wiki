@@ -50,7 +50,7 @@ Prerequisites :Xcode
   ```
 
 ### Initialize
-##### Overview
+#### Overview
 You must initialize the PSDClient in your applicaton.
 **PSDClient** needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
 **PSDClient** can be initialized only asynchronously.
@@ -63,7 +63,7 @@ Errors can be accessible from the callback method.
 * No Persado campaigns configured for requested app id
 * Something went wrong during Persado sdk initialization [cause] 
 
-##### Example
+#### Example
 ```objective-c
    /* Optional values in PSDClient builder are:
      1. env : enum Environment (LOCAL, DEV, QA, QAAWS, STG, PROD) default value PROD.
