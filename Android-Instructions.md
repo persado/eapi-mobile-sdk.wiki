@@ -46,19 +46,32 @@ Add permissions to AndroidManifest.xml
 ```
 
 ### Initialize
-
 You must initialize the PSDClient in your applicaton.
 PSDClient needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
 PSDClient can be initialized only asynchronous.
-Asynchronous happens in the background without delaying other processing. You can access the content as long as it is ready. 
+Asynchronous happens in the background without delaying other processing. You can access the content as long as the procedure happened successfully and there are no errors. 
 
+#### Errors during initialization
+Errors can be accessible from the callback method.
+* Internet connection is not available during initialization [timestamp]
+* Persado unavailable to initialize sdk
+* No Persado campaigns configured for requested app id
+* Something went wrong during Persado sdk initialization [cause] 
 ```kotlin
-   /* Optional values in PSDClient builder are:
+   /* Optional values in PSDClient.Builder(appId) are:
      1. env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
-    PSDClient.Builder("app-id").build().initialize{/* callback method here*/ }
+   */
+    PSDClient.Builder("app-id").build().initialize{success, errorMessage ->
+                if (success) {
+                    /* content method here */
+                } else {
+                    /* errorMessage will contain one of the error messages described above */
+                    log(errorMessage)
+                }
+    }
 ```
 ### How to use
 #### Serving
@@ -87,10 +100,27 @@ Set content to text view example:
        }
    }
 //asynchronous call the method as a callback in initialization
-    PSDClient.Builder("your app-id").build().initialize{setPersadoContent()}
+    PSDClient.Builder("your app-id").build().initialize{success, errorMessage ->
+            if (success) setPersadoContent()
+    }
 
 ```
 #### Tracking
+There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI. This feature is available only for:
+* Campaigns that have been initialized for the given application identifier(key)
+* Campaign that have the tracking feature enabled
+* Users that has the tracking enabled on their device
+As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign. 
+
+#### Errors during tracking
+Errors can be accessible from the callback method.
+* Internet connection is not available during tracking [timestamp]
+* Persado unavailable to track event
+* No Persado campaigns configured for given campaign identifier
+* Tracking is disabled for given campaign identifier
+* User opted out of tracking
+* Something went wrong during Persado sdk [cause] 
+
 
 ```kotlin
    /* Optional value in PSDTrack :
@@ -104,8 +134,20 @@ Set content to text view example:
       PSDTrack()
         .track(TrackAction.CLICK,"campaign_identifier")
    }
+//access the errorMessages
+ fun trackPersado(){
+      PSDTrack()
+        .track(TrackAction.CLICK,"campaign_identifier"){
+        success, errorMessage -> {
+          if(success) log("Tracking event sent")
+          else log(errorMessage)
+        }
+      }
+   }
 //asynchronous call the method as a callback in initialization
-    PSDClient.Builder("your app-id").build().initialize{trackPersado()}
+    PSDClient.Builder("your app-id").build().initialize{success,error
+       if(success) trackPersado()
+    }
 
 ```
 
