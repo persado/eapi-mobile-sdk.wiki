@@ -46,6 +46,7 @@ Add permissions to AndroidManifest.xml
 ```
 
 ### Initialize
+#### Overview
 You must initialize the PSDClient in your applicaton.
 PSDClient needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
 PSDClient can be initialized only asynchronous.
@@ -57,6 +58,8 @@ Errors can be accessible from the callback method.
 * Persado unavailable to initialize sdk
 * No Persado campaigns configured for requested app id
 * Something went wrong during Persado sdk initialization [cause] 
+
+#### Example
 ```kotlin
    /* Optional values in PSDClient.Builder(appId) are:
      1. env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
@@ -75,9 +78,10 @@ Errors can be accessible from the callback method.
 ```
 ### How to use
 #### Serving
+##### Overview
 This is a simple example that just gets the text content served from PersadoAPI regardless and sets it as a value to a text view. In different content types the usage of the returned content might differ.
 During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get campaign_identifier. 
-
+##### Example
 ```kotlin
     val campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap?.keys
 ```
@@ -106,13 +110,14 @@ Set content to text view example:
 
 ```
 #### Tracking
+##### Overview
 There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI. This feature is available only for:
 * Campaigns that have been initialized for the given application identifier(key)
 * Campaign that have the tracking feature enabled
 * Users that has the tracking enabled on their device
 As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign. 
 
-#### Errors during tracking
+##### Errors during tracking
 Errors can be accessible from the callback method.
 * Internet connection is not available during tracking [timestamp]
 * Persado unavailable to track event
@@ -121,7 +126,7 @@ Errors can be accessible from the callback method.
 * User opted out of tracking
 * Something went wrong during Persado sdk [cause] 
 
-
+##### Example
 ```kotlin
    /* Optional value in PSDTrack :
       * env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
