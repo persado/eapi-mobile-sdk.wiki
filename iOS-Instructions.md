@@ -31,7 +31,7 @@ Note: In podDebug, podSimulator branches there are pod frameworks builded for de
 target 'your_application' do
  use_frameworks!
  platform :ios, '15.2'
- pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :branch => 'podSimulator'
+ pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :branch => 'podDebugSimulator'
 end
 ```
 
@@ -118,8 +118,42 @@ func setPersadoContent() -> Void {
 There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI. This feature is available only for:
 * Campaigns that have been initialized for the given application identifier(key)
 * Campaign that have the tracking feature enabled
-* Users that has the tracking enabled on their device
+* Users that has the tracking enabled on their device.
+  For this step if we are on a iOS device with a version greater than 14 then it is requires to implement permission request in the main 
+  application 
+##### Permission request example 
+First we need to set `Privacy - Tracking Usage Description` in the Info.plist. Give as valuethe message than we want to be displayed when the tracking request dialog appears 
+```objective-c
+ func requestPermission() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            if #available(iOS 14, *) {
+                ATTrackingManager.requestTrackingAuthorization { status in
+                    switch status {
+                    case .authorized:
+                        // Tracking authorization dialog was shown
+                        // and we are authorized
+                        print("Authorized")
+                    case .denied:
+                        // Tracking authorization dialog was
+                        // shown and permission is denied
+                        print("Denied")
+                    case .notDetermined:
+                        // Tracking authorization dialog has not been shown
+                        print("Not Determined")
+                    case .restricted:
+                        print("Restricted")
+                    @unknown default:
+                        print("Unknown")
+                    }
+                }
+            }
+        }
+    }
+```
+ 
 As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign. 
+
+
 
 ##### Errors during tracking
 Errors can be accessible from the callback method.
@@ -131,7 +165,7 @@ Errors can be accessible from the callback method.
 * Something went wrong during Persado sdk [cause] 
 
 ##### Example
-```kotlin
+```objective-c
    /* Optional value in PSDTrack :
       * env : enum Environment (LOCAL, DEV, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
