@@ -49,8 +49,7 @@ Add permissions to AndroidManifest.xml
 
 You must initialize the PSDClient in your applicaton.
 PSDClient needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
-PSDClient can be initialized in two ways synchronous and asynchronous.
-Synchronous might delay initialization of the app. It waits until the content is loaded. 
+PSDClient can be initialized only asynchronous.
 Asynchronous happens in the background without delaying other processing. You can access the content as long as it is ready. 
 
 ```kotlin
@@ -59,10 +58,6 @@ Asynchronous happens in the background without delaying other processing. You ca
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
-     synchronous
-    */
-    PSDClient.Builder("app-id").build().initialize()
-    //asynchronous
     PSDClient.Builder("app-id").build().initialize{/* callback method here*/ }
 ```
 ### How to use
@@ -91,11 +86,6 @@ Set content to text view example:
            tv.text = tp.content
        }
    }
-
-//synchronous call the method after initialize method 
-    PSDClient.Builder("your app-id").build().initialize()
-    setPersadoContent()
-
 //asynchronous call the method as a callback in initialization
     PSDClient.Builder("your app-id").build().initialize{setPersadoContent()}
 
@@ -114,10 +104,6 @@ Set content to text view example:
       PSDTrack()
         .track(TrackAction.CLICK,"campaign_identifier")
    }
-//synchronous call the method after initialize method 
-    PSDClient.Builder("your app-id").build().initialize()
-    trackPersado()
-
 //asynchronous call the method as a callback in initialization
     PSDClient.Builder("your app-id").build().initialize{trackPersado()}
 
