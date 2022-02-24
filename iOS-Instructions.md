@@ -50,30 +50,44 @@ Prerequisites :Xcode
   ```
 
 ### Initialize
-
+##### Overview
 You must initialize the PSDClient in your applicaton.
-PSDClient needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
-PSDClient can be initialized in two ways synchronous and asynchronous.
-Synchronous might delay initialization of the app. It waits until the content is loaded. 
-Asynchronous happens in the background without delaying other processing. You can access the content as long as it is ready. 
+**PSDClient** needs an application identifier ("app-id") which will be given to users by [Persado](https://www.persado.com/) 
+**PSDClient** can be initialized only asynchronously.
+**Asynchronous** happens in the background without delaying other processing. You can access the content as long as it is ready. 
 
+#### Errors during initialization
+Errors can be accessible from the callback method.
+* Internet connection is not available during initialization [timestamp]
+* Persado unavailable to initialize sdk
+* No Persado campaigns configured for requested app id
+* Something went wrong during Persado sdk initialization [cause] 
+
+##### Example
 ```objective-c
    /* Optional values in PSDClient builder are:
      1. env : enum Environment (LOCAL, DEV, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
-     synchronous
     */
-    PSDClient.Builder(appId: "app-id").build().initialize()
-    //asynchronous
-    PSDClient.Builder(appId: "app-id").build().initialize{/* callback method here*/ }
+    PSDClient.Builder(appId: "app-id").build().initialize{success , error in
+                if(success) as! Bool{
+                    /*content method here*/
+                }else{
+                    /* errorMessage will contain one of the error messages described above */
+                    log(errorMessage)
+                }
+   }
 ```
 ### How to use
 #### Serving
+
+##### Overview
 This is a simple example that just gets the text content served from PersadoAPI regardless and sets it as a value to a text view. In different content types the usage of the returned content might differ.
 During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get campaign_identifier. 
 
+##### Example
 ```objective-c
     let campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap.keys
 ```
@@ -93,18 +107,30 @@ func setPersadoContent() -> Void {
     }
 }
 
-//synchronized call the method after initialize method 
-    PSDClient.Builder(appId: "your app-id").build().initialize()
-    self.setPersadoContent()
-
 //asynchronous call the method as a callback in initialization
-    PSDClient.Builder(appId: "your app-id").build().initialize{
-        self.setPersadoContent()
+    PSDClient.Builder(appId: "your app-id").build().initialize{success, errorMessage ->
+            if (success) self.setPersadoContent()
     }
 
 ```
 #### Tracking
+##### Overview
+There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI. This feature is available only for:
+* Campaigns that have been initialized for the given application identifier(key)
+* Campaign that have the tracking feature enabled
+* Users that has the tracking enabled on their device
+As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign. 
 
+##### Errors during tracking
+Errors can be accessible from the callback method.
+* Internet connection is not available during tracking [timestamp]
+* Persado unavailable to track event
+* No Persado campaigns configured for given campaign identifier
+* Tracking is disabled for given campaign identifier
+* User opted out of tracking
+* Something went wrong during Persado sdk [cause] 
+
+##### Example
 ```kotlin
    /* Optional value in PSDTrack :
       * env : enum Environment (LOCAL, DEV, QA, QAAWS, STG, PROD) default value PROD.
@@ -113,19 +139,28 @@ func setPersadoContent() -> Void {
      trackAction: enum TrackAction CLICK, CONVERT, VIEW)
      campaign_identifier: String 
     */
-func track() -> Void {
-  PSDTrack().track(action: .click, campaignId: "camapign_identifier")
-  //with env
-  PSDTrack().env(env: .local).track(action: .view, campaignId: "camapign_identifier")
-}
-
-//synchronized call the method after initialize method 
-    PSDClient.Builder(appId: "app-id").build().initialize()
-    self.track()
+   func track() -> Void {
+     PSDTrack().track(action: .click, campaignId: "camapign_identifier")
+     //with env
+     PSDTrack().env(env: .local).track(action: .view, campaignId: "camapign_identifier")
+   }
+   //access the errorMessages
+   func track() -> Void {
+     PSDTrack().track(action: .click, campaignId: "camapign_identifier"){
+         success, error in
+                if(success) as! Bool{
+                   log("Tracking Successful")
+                }else{
+                   log(error)
+                }
+     }
+   }   
 
 //asynchronous call the method as a callback in initialization
-    PSDClient.Builder(appId: "app-id").build().initialize{
-        self.track()
+    PSDClient.Builder(appId: "app-id").build().initialize{success, error in
+       if(success) as! Bool{
+         self.track()
+       }
     }
 
 ```
