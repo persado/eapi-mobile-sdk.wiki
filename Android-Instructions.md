@@ -54,7 +54,7 @@ Asynchronous happens in the background without delaying other processing. You ca
 
 #### Errors during initialization
 Errors can be accessible from the callback method.
-* Internet connection is not available during initialization [timestamp]
+* Internet connection was not available [timestamp]
 * Persado unavailable to initialize sdk
 * No Persado campaigns configured for requested app id
 * Something went wrong during Persado sdk initialization [cause] 
@@ -119,7 +119,7 @@ As long as the PSDClient has initialized the Persado campaigns then tracking eve
 
 ##### Errors during tracking
 Errors can be accessible from the callback method.
-* Internet connection is not available during tracking [timestamp]
+* Internet connection was not available [timestamp]
 * Persado unavailable to track event
 * No Persado campaigns configured for given campaign identifier
 * Tracking is disabled for given campaign identifier
