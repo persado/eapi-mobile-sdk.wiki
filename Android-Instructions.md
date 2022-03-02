@@ -83,6 +83,7 @@ This is a simple example that just gets the text content served from PersadoAPI 
 During initialization all campaigns that are bundled to the given app-id are stored in the application storage. There are two ways to identify which campaigns you want to work with:
 * Campaign identifier: unique campaign identifier given by the system
 * Campaign label: user friendly name given during the campaign configuration (ex. december_discount)
+</br>
 You can access the storage as you can see in the example below in order to get campaign identifiers or the campaign labels. 
 
 ##### Example
@@ -125,6 +126,7 @@ There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI.
 * Campaigns that have been initialized for the given application identifier(key)
 * Campaign that have the tracking feature enabled
 * Users that has the tracking enabled on their device
+</br>
 As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign (defined by campaign identifier or campaign label). 
 
 ##### Errors during tracking
