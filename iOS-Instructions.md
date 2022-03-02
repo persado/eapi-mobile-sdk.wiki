@@ -85,23 +85,33 @@ Errors can be accessible from the callback method.
 
 ##### Overview
 This is a simple example that just gets the text content served from PersadoAPI regardless and sets it as a value to a text view. In different content types the usage of the returned content might differ.
-During initialization all campaigns that are bundled to the given app-id are stored in the application storage. You can access the storage as you can see in the example below in order to get campaign_identifier. 
+During initialization all campaigns that are bundled to the given app-id are stored in the application storage. There are two ways to identify which campaigns you want to work with:
+* Campaign identifier: unique campaign identifier given by the system
+* Campaign label: user friendly name given during the campaign configuration (ex. december_discount)
+</br>
+You can access the storage as you can see in the example below in order to get campaign identifiers or the campaign labels. 
 
 ##### Example
 ```objective-c
     let campaignIdentifiers = PSDContent().getPSDResponse()?.variantResponseMap.keys
+    let campaignLabels = PSDContent().getCampaignLabels()
 ```
 From Dictionary.Keys campaignIdentifiers (this value could be nil) you can select an identifier and find the touchpoints available for this.
 
 ```objective-c
    let touchpoints = PSDContent().getCampaignContent(campaignId:"campaign_identifier")?.touchpoints
+   let touchpoints = PSDContent().getCampaignContentByLabel(campaignLabel:"campaign_label")?.touchpoints
 ``` 
 
 Set content to text view example:
 
 ```objective-c
 func setPersadoContent() -> Void {
+    // campaign identifier
     let touchpoint : TouchpointVariantResponse? =  PSDContent().getTouchpointContent(campaignId: "campaign_identifier", touchpointName: "name")
+    // campaign label
+    let touchpoint : TouchpointVariantResponse? =  PSDContent().getTouchpointContentByLabel(campaignLabel: "campaign_label", touchpointName: "name")
+
     if touchpoint != nil{
         self.content  = (touchpoint?.content)!
     }
@@ -118,7 +128,7 @@ func setPersadoContent() -> Void {
 There is the ability to send tracking events (VIEW,CLICK,CONVERT) to PersadoAPI. This feature is available only for:
 * Campaigns that have been initialized for the given application identifier(key)
 * Campaign that have the tracking feature enabled
-* Users that has the tracking enabled on their device.
+* Users that has the tracking enabled on their device.  
   For this step if we are on a iOS device with a version greater than 14 then it is requires to implement permission request in the main 
   application 
 ##### Permission request example 
@@ -150,8 +160,8 @@ First we need to set `Privacy - Tracking Usage Description` in the Info.plist. G
         }
     }
 ```
- 
-As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign. 
+
+As long as the PSDClient has initialized the Persado campaigns then tracking events can be send for a specific campaign (defined by campaign identifier or campaign label). 
 
 
 
@@ -174,13 +184,13 @@ Errors can be accessible from the callback method.
      campaign_identifier: String 
     */
    func track() -> Void {
-     PSDTrack().track(action: .click, campaignId: "camapign_identifier")
+     PSDTrack().track(action: .click, campaignId: "campaign_identifier")
      //with env
-     PSDTrack().env(env: .local).track(action: .view, campaignId: "camapign_identifier")
+     PSDTrack().env(env: .local).track(action: .view, campaignId: "campaign_identifier")
    }
    //access the errorMessages
    func track() -> Void {
-     PSDTrack().track(action: .click, campaignId: "camapign_identifier"){
+     PSDTrack().track(action: .click, campaignId: "campaign_identifier"){
          success, error in
                 if(success) as! Bool{
                    log("Tracking Successful")
@@ -189,7 +199,17 @@ Errors can be accessible from the callback method.
                 }
      }
    }   
-
+// Given the examples above you can use campaign label instead of campaign identifier
+     PSDTrack()
+        .trackByCampaignLabel(action: .click, campaignLabel: "campaign_label")
+     PSDTrack().trackByCampaignLabel(action: .click, campaignLabel: "campaign_label"){
+         success, error in
+                if(success) as! Bool{
+                   log("Tracking Successful")
+                }else{
+                   log(error)
+                }
+     }
 //asynchronous call the method as a callback in initialization
     PSDClient.Builder(appId: "app-id").build().initialize{success, error in
        if(success) as! Bool{
