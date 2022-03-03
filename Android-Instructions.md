@@ -173,8 +173,9 @@ Errors can be accessible from the callback method.
         }
       }
 //asynchronous call the method as a callback in initialization
-    PSDClient.Builder("your app-id").build().initialize{success,error
-       if(success) trackPersado()
+    PSDClient.Builder("your app-id").build().initialize{success,error->{
+          if(success) trackPersado()
+       }
     }
 
 ```
