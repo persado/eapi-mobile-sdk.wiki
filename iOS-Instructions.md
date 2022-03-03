@@ -119,7 +119,9 @@ func setPersadoContent() -> Void {
 
 //asynchronous call the method as a callback in initialization
     PSDClient.Builder(appId: "your app-id").build().initialize{success, errorMessage ->
-            if (success) self.setPersadoContent()
+            if(success) as! Bool{
+              self.setPersadoContent()
+            }
     }
 
 ```
