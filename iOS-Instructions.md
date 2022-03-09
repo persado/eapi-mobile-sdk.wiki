@@ -24,9 +24,7 @@ Inside your application add :
 ```java
 import mobilesdk
 ```
-Note: In podDebug, podSimulator branches there are pod frameworks builded for debug or simulator usage you
-***
- can access them with the following changes
+Note: In podDebug, podDebugSimulator branches there are pod frameworks builded for debug or simulator usage you can access them with the following changes
 ```java
 target 'your_application' do
  use_frameworks!
