@@ -8,9 +8,17 @@ This library is available from Maven github repository.
 repositories {
     maven {
         url = uri("https://maven.pkg.github.com/persado/eapi-mobile-sdk")
+            credentials {
+                username = "github_username"
+                password = "created_token"
+            }
     }
 }
 ```
+Note: To create a token you need to: 
+* Login to your GitHub account
+* Go to Settings > Developer settings > Personal access tokens
+* Create a token with privilege  `read:packages Download packages from GitHub Package Registry`
 
 ### Dependency
 
