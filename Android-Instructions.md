@@ -74,6 +74,8 @@ Errors can be accessible from the callback method.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
+     3. userAttributes : Map<String,String> default value empty map -> available from version 0.3.0,
+        gives the ability to pass user attributes that are used in content determination for specific campaign types
    */
     PSDClient.Builder("app-id").build().initialize{success, errorMessage ->
                 if (success) {
