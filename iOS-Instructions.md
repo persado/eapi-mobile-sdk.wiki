@@ -30,7 +30,7 @@ Inside your application add :
 ```java
 import mobilesdk
 ```
-Note: In podDebug, podDebugSimulator branches there are pod frameworks builded for debug or simulator usage you can access them with the following changes
+Note: In podDebug, podDebugSimulator branches there are pod frameworks builded for debug or simulator usage you can access them with the following changes. This should be used for versions minor than 0.3.0. Instructions for versions equal or major than 0.3.0 could be found above
 ```java
 target 'your_application' do
  use_frameworks!
@@ -38,7 +38,6 @@ target 'your_application' do
  pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :branch => 'podDebugSimulator'
 end
 ```
-**Note**: This should be used for versions minor than 0.3.0. Instructions for versions equal or major than 0.3.0 -> see above
 
 ### Manual Framework installation
 
