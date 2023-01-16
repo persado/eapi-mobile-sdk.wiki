@@ -8,9 +8,15 @@ In your pod file add the following
 target 'your_application' do
  use_frameworks!
  platform :ios, '15.2'
- pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :tag => 'latest_mobilesdk_version'
+ pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :tag => 'latest_mobilesdk_version', :subspecs => ['type_of_build']
 end
 ```
+**Note**: type_of_build could be: 
+* Release
+* Debug
+* ReleaseSimulator
+* DebugSimulator <br>
+This has to do with what is the reason why you are using the library at each point. This is available from version 0.3.0 and above
 Through terminal go to your_application base path and install the cocoapods with the following command:
 ```shell
 pod install
@@ -32,6 +38,7 @@ target 'your_application' do
  pod 'mobilesdk', :git => 'https://github.com/persado/eapi-mobile-sdk.git', :branch => 'podDebugSimulator'
 end
 ```
+**Note**: This should be used for versions minor than 0.3.0. Instructions for versions equal or major than 0.3.0 -> see above
 
 ### Manual Framework installation
 
