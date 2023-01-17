@@ -85,6 +85,16 @@ Errors can be accessible from the callback method.
                     log(errorMessage)
                 }
     }
+
+    PSDClient.Builder("app-id").userAttributes(hashMapOf( "loyalty_points" to "900")).build()
+      .initialize{success, errorMessage ->
+                if (success) {
+                    /* content method here */
+                } else {
+                    /* errorMessage will contain one of the error messages described above */
+                    log(errorMessage)
+                }
+    }
 ```
 ### How to use
 #### Serving
