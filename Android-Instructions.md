@@ -86,6 +86,7 @@ Errors can be accessible from the callback method.
                 }
     }
 
+// Example with user attributes
     PSDClient.Builder("app-id").userAttributes(hashMapOf( "loyalty_points" to "900")).build()
       .initialize{success, errorMessage ->
                 if (success) {
