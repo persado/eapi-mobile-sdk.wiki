@@ -74,7 +74,7 @@ Errors can be accessible from the callback method.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
-     3. userAttributes : Map<String,String> default value empty map -> available from version 0.3.0,
+     3. userAttributes : Map<String,String> default value empty map -> available from version 0.4.0,
         gives the ability to pass user attributes that are used in content determination for specific campaign types
     */
     PSDClient.Builder(appId: "app-id").build().initialize{success , error in
@@ -196,14 +196,16 @@ Errors can be accessible from the callback method.
    /* Optional value in PSDTrack :
       * env : enum Environment (LOCAL, DEV, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
+      * userAttributes : Map<String,String> default value empty map -> available from version 0.4.0,
+        gives the ability to pass user attributes used for model training
      Parameters
      trackAction: enum TrackAction CLICK, CONVERT, VIEW)
      campaign_identifier: String 
     */
    func track() -> Void {
      PSDTrack().track(action: .click, campaignId: "campaign_identifier")
-     //with env
-     PSDTrack().env(env: .local).track(action: .view, campaignId: "campaign_identifier")
+     //with env and attributes
+     PSDTrack().env(env: .local)..userAttributes(value: ["loyalty_points" : "900"]).track(action: .view, campaignId: "campaign_identifier")
    }
    //access the errorMessages
    func track() -> Void {
