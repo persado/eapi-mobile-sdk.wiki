@@ -23,7 +23,7 @@ Note: To create a token you need to:
 ### Dependency
 
 Package name is `com.persado.enterprise.apiclient`
-latest_version ca be identified as the latest release. This example is using version 0.1
+latest_version can be identified as the latest release. This example is using version 0.4.0
 
 Add the dependency to your dependencies
 * groovy
@@ -164,12 +164,14 @@ Errors can be accessible from the callback method.
    /* Optional value in PSDTrack :
       * env : enum Environment (LOCAL, QA, QAAWS, STG, PROD) default value PROD.
         sets the PersadoAPI environment
+      * userAttributes : Map<String,String> default value empty map -> available from version 0.4.0,
+        gives the ability to pass user attributes that are used in content determination for specific campaign types
      Parameters
      trackAction: enum TrackAction CLICK, CONVERT, VIEW)
      campaign_identifier: String 
     */
    fun trackPersado(){
-      PSDTrack()
+      PSDTrack().userAttributes(hashMapOf( "loyalty_points" to "900"))
         .track(TrackAction.CLICK,"campaign_identifier")
    }
 //access the errorMessages
