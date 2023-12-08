@@ -74,7 +74,7 @@ Errors can be accessible from the callback method.
         sets the PersadoAPI environment
      2. qaMode : Boolean default value false -> fetch LIVE and EXPIRED campaigns
         ability to get campaigns that are in DRAFT, PENDING and SCHEDULED state
-     3. userAttributes : Map<String,String> default value empty map. M Map key value should follow a naming convention. 
+     3. userAttributes : Map<String,String> default value empty map. Map key value should follow a naming convention. 
         Accepted key values should only contain alphanumeric characters and _ -> available from version 0.4.0,
         gives the ability to pass user attributes that are used in content determination for specific campaign types
    */
